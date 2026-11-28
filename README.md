@@ -2,11 +2,19 @@
 
 ![Bygg og deploy](https://github.com/navikt/helse-spaghet/actions/workflows/main.yml/badge.svg)
 
-## Beskrivelse
+Samler data om behandlingene i Spleis og Spesialist til dataanalyse, og forteller på Slack om vedtaksperioder som venter.
 
-Spaghet samler opp informasjon om ferdigbehandlede saker inkl. input fra saksbehandlere.
+## Hva appen gjør
 
-Informasjonen brukes til dataanalyse og i tillegg sender appen statistikk til Slack daglig.
+- **Data til analyse:** Lagrer hendelser om vedtaksperioder, søknader, inntektsmeldinger, godkjenninger, varsler, annulleringer og saker som er lagt på vent. Dataene strømmes videre til BigQuery og brukes i analysene og dataproduktene til teamet.
+- **Vedtaksperioder som venter:** Holder oversikt over hva vedtaksperiodene venter på. Appen sier fra på Slack om vedtaksperioder som har stått fast lenge, og sender jevnlig en oppsummering av hva som venter.
+
+## Integrasjoner
+
+- **Mottar** hendelser på rapiden, de fleste fra Spleis og Spesialist, og tidsstyrte hendelser fra Sprute.
+- **Henter** fødselsnummer og aktør-ID fra Speed, og ekstern dokument-ID for inntektsmeldinger fra Spedisjon.
+- **Sender** meldingene til Slack som `slackmelding` på rapiden, og Spammer poster dem.
+- **Deler** databasen med BigQuery gjennom Datastream. Oppsettet ligger i sp-bigquery-terraform, og modellene i sp-dbt.
 
 ## Henvendelser
 
